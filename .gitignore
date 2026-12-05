@@ -1,0 +1,43 @@
+# Go build artifacts
+/bin/
+/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go workspace
+go.work
+go.work.sum
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# direnv / nix-direnv
+.direnv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test and profiling artifacts
+coverage.out
+coverage.html
+*.prof
+*.pprof
+
+# Temporary files
+tmp/
+temp/
