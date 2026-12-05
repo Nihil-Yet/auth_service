@@ -10,7 +10,7 @@ import (
 )
 
 type Settings struct {
-	AppName  string `env:"APP_NAME" env-required:"true"`
+	AppName  string `env:"APP_NAME" env-default:"auth_service"`
 	LogLevel string `env:"LOG_LEVEL" env-default:"info"`
 
 	HTTP_Port   string `env:"HTTP_PORT" env-required:"true"`
