@@ -14,5 +14,5 @@ func main() {
 	}
 
 	log := logger.MustSetup(cfg.AppName, cfg.LogLevel)
-	log.Info("service Starting")
+	log.Info("Service Starting")
 }
