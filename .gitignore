@@ -41,3 +41,7 @@ coverage.html
 # Temporary files
 tmp/
 temp/
+
+# Secure
+key.pem
+key.pem.pub
