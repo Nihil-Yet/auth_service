@@ -1,6 +1,6 @@
 # откуда брать схемы.
 schema:
-  - ent.graphql
+  - graph/ent.graphql
   - graph/schema.graphqls
 
 # Куда генерировать исполняемый код сервера
