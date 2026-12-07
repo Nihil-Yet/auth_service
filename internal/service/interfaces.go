@@ -47,4 +47,5 @@ type TokenRepository interface {
 		id uuid.UUID, access, refresh string, expiredAt int64) error
 	SetExpiredAt(ctx context.Context, id uuid.UUID, expiredAt int64) error
 	Archive(ctx context.Context, id uuid.UUID) error
+	ArchiveByApp(ctx context.Context, appID uuid.UUID) error
 }

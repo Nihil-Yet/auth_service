@@ -238,3 +238,15 @@ func (s *TokenStore) Archive(ctx context.Context, id uuid.UUID) error {
 	}
 	return nil
 }
+
+func (s *TokenStore) ArchiveByApp(ctx context.Context, appID uuid.UUID) error {
+	tokens, _ := s.ListByApp(ctx, appID)
+
+	for i := range tokens {
+		if err := s.Archive(ctx, tokens[i].ID); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
