@@ -23,3 +23,8 @@ type CreateAppInput struct {
 	SecretHash string
 	Data       string
 }
+
+type UpdateAppParams struct {
+	Domain *string
+	Data   *string
+}
