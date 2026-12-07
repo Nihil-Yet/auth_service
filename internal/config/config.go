@@ -2,7 +2,6 @@ package config
 
 import (
 	"fmt"
-	"os"
 	"strconv"
 	"time"
 
@@ -45,12 +44,6 @@ func (s *Settings) Validate() error {
 	if err := validatePort("HTTP_PORT", s.HTTP_Port); err != nil {
 		return err
 	}
-	if err := validatePrivateKeyFile(s.PrivateKeyPath); err != nil {
-		return err
-	}
-	if err := validatePublicKeyFile(s.PublicKeyPath); err != nil {
-		return err
-	}
 	return nil
 }
 
@@ -73,50 +66,5 @@ func validatePort(name, value string) error {
 	if port < 1 || port > 65535 {
 		return fmt.Errorf("config: %s=%d is out of range 1..65535", name, port)
 	}
-	return nil
-}
-
-func validatePrivateKeyFile(path string) error {
-	info, err := os.Stat(path)
-	if err != nil {
-		return fmt.Errorf("config: PRIVATE_KEY_PATH %q: %w", path, err)
-	}
-	if !info.Mode().IsRegular() {
-		return fmt.Errorf("config: PRIVATE_KEY_PATH %q is not a regular file", path)
-	}
-
-	perm := info.Mode().Perm()
-	if perm&0o077 != 0 {
-		return fmt.Errorf(
-			"config: PRIVATE_KEY_PATH %q has insecure permissions %#o: group/other must have no access (run `chmod 600 %s`)",
-			path, perm, path,
-		)
-	}
-	if perm&0o400 == 0 {
-		return fmt.Errorf("config: PRIVATE_KEY_PATH %q is not readable by owner (perms %#o)", path, perm)
-	}
-
-	f, err := os.Open(path)
-	if err != nil {
-		return fmt.Errorf("config: PRIVATE_KEY_PATH %q is not readable: %w", path, err)
-	}
-	_ = f.Close()
-	return nil
-}
-
-func validatePublicKeyFile(path string) error {
-	info, err := os.Stat(path)
-	if err != nil {
-		return fmt.Errorf("config: PUBLIC_KEY_PATH %q: %w", path, err)
-	}
-	if !info.Mode().IsRegular() {
-		return fmt.Errorf("config: PUBLIC_KEY_PATH %q is not a regular file", path)
-	}
-
-	f, err := os.Open(path)
-	if err != nil {
-		return fmt.Errorf("config: PUBLIC_KEY_PATH %q is not readable: %w", path, err)
-	}
-	_ = f.Close()
 	return nil
 }
