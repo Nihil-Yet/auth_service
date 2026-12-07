@@ -48,6 +48,23 @@ func (s *TokenStore) Create(
 	return toDomainToken(t), nil
 }
 
+// before это unix timestemp. Возвращает кол-во удалённых
+func (s *TokenStore) HardDeleteExpiredBefore(
+	ctx context.Context, before int64) (int, error) {
+	n, err := s.client.Token.Delete().
+		Where(
+			token.Or(
+				token.ExpiredAtLT(before),
+				token.ArchivedAtNotNil(),
+			),
+		).
+		Exec(ctx)
+	if err != nil {
+		return 0, fmt.Errorf("gc tokens: %w", err)
+	}
+	return n, nil
+}
+
 func (s *TokenStore) ByID(
 	ctx context.Context,
 	id uuid.UUID,
@@ -196,7 +213,8 @@ func (s *TokenStore) SetAccessAndRefresh(
 	return nil
 }
 
-func (s *TokenStore) SetExpiredAt(ctx context.Context, id uuid.UUID, expiredAt int64) error {
+func (s *TokenStore) SetExpiredAt(
+	ctx context.Context, id uuid.UUID, expiredAt int64) error {
 	err := s.client.Token.UpdateOneID(id).
 		Where(token.ArchivedAtIsNil()).
 		SetExpiredAt(expiredAt).

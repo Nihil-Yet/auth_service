@@ -116,6 +116,21 @@ func (s *UserStore) Update(
 	return toDomainUser(u), nil
 }
 
+func (s *UserStore) UpdatePassword(ctx context.Context,
+	id uuid.UUID, passwordHash string) error {
+	err := s.client.User.UpdateOneID(id).
+		Where(user.ArchivedAtIsNil()).
+		SetPassword(passwordHash).
+		Exec(ctx)
+	if err != nil {
+		if ent.IsNotFound(err) {
+			return apperrors.ErrNotFound
+		}
+		return fmt.Errorf("update user's password: %w", err)
+	}
+	return nil
+}
+
 // Archive, soft-delete
 func (s *UserStore) Archive(
 	ctx context.Context,

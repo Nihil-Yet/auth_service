@@ -15,6 +15,7 @@ type UserRepository interface {
 	ExistsByEmail(ctx context.Context, email string) (bool, error)
 	Update(ctx context.Context,
 		id uuid.UUID, p appdom.UpdateUserParams) (appdom.User, error)
+	UpdatePassword(ctx context.Context, id uuid.UUID, passwordHash string) error
 	Archive(ctx context.Context, id uuid.UUID) error
 	ListActive(ctx context.Context, limit, offset int) ([]appdom.User, error)
 }
@@ -33,6 +34,8 @@ type AppRepository interface {
 
 type TokenRepository interface {
 	Create(ctx context.Context, in appdom.CreateTokenInput) (appdom.Token, error)
+	// before это unix timestemp. Возвращает кол-во удалённых
+	HardDeleteExpiredBefore(ctx context.Context, before int64) (int, error)
 	ByID(ctx context.Context, in uuid.UUID) (appdom.Token, error)
 	ByCode(ctx context.Context, code string) (appdom.Token, error)
 	ByAccess(ctx context.Context, access string) (appdom.Token, error)
