@@ -21,7 +21,7 @@ func (App) Fields() []ent.Field {
 			Default(uuid.New).
 			Immutable(),
 
-		field.String("secret").
+		field.String("secret_hash").
 			Sensitive().
 			Annotations(entgql.Skip()).
 			NotEmpty(),

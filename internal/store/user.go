@@ -28,7 +28,7 @@ func (s *UserStore) Create(
 	u, err := s.client.User.Create().
 		SetName(in.Name).
 		SetEmail(in.Email).
-		SetPassword(in.PasswordHash).
+		SetPasswordHash(in.PasswordHash).
 		SetRole(user.Role(in.Role)).
 		Save(ctx)
 	if err != nil {
@@ -120,7 +120,7 @@ func (s *UserStore) UpdatePassword(ctx context.Context,
 	id uuid.UUID, passwordHash string) error {
 	err := s.client.User.UpdateOneID(id).
 		Where(user.ArchivedAtIsNil()).
-		SetPassword(passwordHash).
+		SetPasswordHash(passwordHash).
 		Exec(ctx)
 	if err != nil {
 		if ent.IsNotFound(err) {

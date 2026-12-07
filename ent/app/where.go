@@ -56,9 +56,9 @@ func IDLTE(id uuid.UUID) predicate.App {
 	return predicate.App(sql.FieldLTE(FieldID, id))
 }
 
-// Secret applies equality check predicate on the "secret" field. It's identical to SecretEQ.
-func Secret(v string) predicate.App {
-	return predicate.App(sql.FieldEQ(FieldSecret, v))
+// SecretHash applies equality check predicate on the "secret_hash" field. It's identical to SecretHashEQ.
+func SecretHash(v string) predicate.App {
+	return predicate.App(sql.FieldEQ(FieldSecretHash, v))
 }
 
 // Domain applies equality check predicate on the "domain" field. It's identical to DomainEQ.
@@ -91,69 +91,69 @@ func ArchivedAt(v time.Time) predicate.App {
 	return predicate.App(sql.FieldEQ(FieldArchivedAt, v))
 }
 
-// SecretEQ applies the EQ predicate on the "secret" field.
-func SecretEQ(v string) predicate.App {
-	return predicate.App(sql.FieldEQ(FieldSecret, v))
+// SecretHashEQ applies the EQ predicate on the "secret_hash" field.
+func SecretHashEQ(v string) predicate.App {
+	return predicate.App(sql.FieldEQ(FieldSecretHash, v))
 }
 
-// SecretNEQ applies the NEQ predicate on the "secret" field.
-func SecretNEQ(v string) predicate.App {
-	return predicate.App(sql.FieldNEQ(FieldSecret, v))
+// SecretHashNEQ applies the NEQ predicate on the "secret_hash" field.
+func SecretHashNEQ(v string) predicate.App {
+	return predicate.App(sql.FieldNEQ(FieldSecretHash, v))
 }
 
-// SecretIn applies the In predicate on the "secret" field.
-func SecretIn(vs ...string) predicate.App {
-	return predicate.App(sql.FieldIn(FieldSecret, vs...))
+// SecretHashIn applies the In predicate on the "secret_hash" field.
+func SecretHashIn(vs ...string) predicate.App {
+	return predicate.App(sql.FieldIn(FieldSecretHash, vs...))
 }
 
-// SecretNotIn applies the NotIn predicate on the "secret" field.
-func SecretNotIn(vs ...string) predicate.App {
-	return predicate.App(sql.FieldNotIn(FieldSecret, vs...))
+// SecretHashNotIn applies the NotIn predicate on the "secret_hash" field.
+func SecretHashNotIn(vs ...string) predicate.App {
+	return predicate.App(sql.FieldNotIn(FieldSecretHash, vs...))
 }
 
-// SecretGT applies the GT predicate on the "secret" field.
-func SecretGT(v string) predicate.App {
-	return predicate.App(sql.FieldGT(FieldSecret, v))
+// SecretHashGT applies the GT predicate on the "secret_hash" field.
+func SecretHashGT(v string) predicate.App {
+	return predicate.App(sql.FieldGT(FieldSecretHash, v))
 }
 
-// SecretGTE applies the GTE predicate on the "secret" field.
-func SecretGTE(v string) predicate.App {
-	return predicate.App(sql.FieldGTE(FieldSecret, v))
+// SecretHashGTE applies the GTE predicate on the "secret_hash" field.
+func SecretHashGTE(v string) predicate.App {
+	return predicate.App(sql.FieldGTE(FieldSecretHash, v))
 }
 
-// SecretLT applies the LT predicate on the "secret" field.
-func SecretLT(v string) predicate.App {
-	return predicate.App(sql.FieldLT(FieldSecret, v))
+// SecretHashLT applies the LT predicate on the "secret_hash" field.
+func SecretHashLT(v string) predicate.App {
+	return predicate.App(sql.FieldLT(FieldSecretHash, v))
 }
 
-// SecretLTE applies the LTE predicate on the "secret" field.
-func SecretLTE(v string) predicate.App {
-	return predicate.App(sql.FieldLTE(FieldSecret, v))
+// SecretHashLTE applies the LTE predicate on the "secret_hash" field.
+func SecretHashLTE(v string) predicate.App {
+	return predicate.App(sql.FieldLTE(FieldSecretHash, v))
 }
 
-// SecretContains applies the Contains predicate on the "secret" field.
-func SecretContains(v string) predicate.App {
-	return predicate.App(sql.FieldContains(FieldSecret, v))
+// SecretHashContains applies the Contains predicate on the "secret_hash" field.
+func SecretHashContains(v string) predicate.App {
+	return predicate.App(sql.FieldContains(FieldSecretHash, v))
 }
 
-// SecretHasPrefix applies the HasPrefix predicate on the "secret" field.
-func SecretHasPrefix(v string) predicate.App {
-	return predicate.App(sql.FieldHasPrefix(FieldSecret, v))
+// SecretHashHasPrefix applies the HasPrefix predicate on the "secret_hash" field.
+func SecretHashHasPrefix(v string) predicate.App {
+	return predicate.App(sql.FieldHasPrefix(FieldSecretHash, v))
 }
 
-// SecretHasSuffix applies the HasSuffix predicate on the "secret" field.
-func SecretHasSuffix(v string) predicate.App {
-	return predicate.App(sql.FieldHasSuffix(FieldSecret, v))
+// SecretHashHasSuffix applies the HasSuffix predicate on the "secret_hash" field.
+func SecretHashHasSuffix(v string) predicate.App {
+	return predicate.App(sql.FieldHasSuffix(FieldSecretHash, v))
 }
 
-// SecretEqualFold applies the EqualFold predicate on the "secret" field.
-func SecretEqualFold(v string) predicate.App {
-	return predicate.App(sql.FieldEqualFold(FieldSecret, v))
+// SecretHashEqualFold applies the EqualFold predicate on the "secret_hash" field.
+func SecretHashEqualFold(v string) predicate.App {
+	return predicate.App(sql.FieldEqualFold(FieldSecretHash, v))
 }
 
-// SecretContainsFold applies the ContainsFold predicate on the "secret" field.
-func SecretContainsFold(v string) predicate.App {
-	return predicate.App(sql.FieldContainsFold(FieldSecret, v))
+// SecretHashContainsFold applies the ContainsFold predicate on the "secret_hash" field.
+func SecretHashContainsFold(v string) predicate.App {
+	return predicate.App(sql.FieldContainsFold(FieldSecretHash, v))
 }
 
 // DomainEQ applies the EQ predicate on the "domain" field.

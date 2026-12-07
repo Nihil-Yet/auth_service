@@ -19,8 +19,8 @@ type App struct {
 	config `json:"-"`
 	// ID of the ent.
 	ID uuid.UUID `json:"id,omitempty"`
-	// Secret holds the value of the "secret" field.
-	Secret string `json:"-"`
+	// SecretHash holds the value of the "secret_hash" field.
+	SecretHash string `json:"-"`
 	// Domain holds the value of the "domain" field.
 	Domain string `json:"domain,omitempty"`
 	// Data holds the value of the "data" field.
@@ -79,7 +79,7 @@ func (*App) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case app.FieldSecret, app.FieldDomain, app.FieldData:
+		case app.FieldSecretHash, app.FieldDomain, app.FieldData:
 			values[i] = new(sql.NullString)
 		case app.FieldCreatedAt, app.FieldUpdatedAt, app.FieldArchivedAt:
 			values[i] = new(sql.NullTime)
@@ -106,11 +106,11 @@ func (_m *App) assignValues(columns []string, values []any) error {
 			} else if value != nil {
 				_m.ID = *value
 			}
-		case app.FieldSecret:
+		case app.FieldSecretHash:
 			if value, ok := values[i].(*sql.NullString); !ok {
-				return fmt.Errorf("unexpected type %T for field secret", values[i])
+				return fmt.Errorf("unexpected type %T for field secret_hash", values[i])
 			} else if value.Valid {
-				_m.Secret = value.String
+				_m.SecretHash = value.String
 			}
 		case app.FieldDomain:
 			if value, ok := values[i].(*sql.NullString); !ok {
@@ -195,7 +195,7 @@ func (_m *App) String() string {
 	var builder strings.Builder
 	builder.WriteString("App(")
 	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
-	builder.WriteString("secret=<sensitive>")
+	builder.WriteString("secret_hash=<sensitive>")
 	builder.WriteString(", ")
 	builder.WriteString("domain=")
 	builder.WriteString(_m.Domain)

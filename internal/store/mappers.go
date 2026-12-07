@@ -13,7 +13,7 @@ func toDomainUser(e *ent.User) *domain.User {
 		ID:           e.ID,
 		Name:         e.Name,
 		Email:        e.Email,
-		PasswordHash: e.Password,
+		PasswordHash: e.PasswordHash,
 		Role:         domain.Role(e.Role),
 		TeamID:       e.TeamID,
 		FileID:       e.FileID,
@@ -29,7 +29,7 @@ func toDomainApp(e *ent.App) *domain.App {
 	}
 	return &domain.App{
 		ID:         e.ID,
-		SecretHash: e.Secret,
+		SecretHash: e.SecretHash,
 		Domain:     e.Domain,
 		Data:       e.Data,
 		UserID:     e.UserID,

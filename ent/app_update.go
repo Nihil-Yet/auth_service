@@ -31,16 +31,16 @@ func (_u *AppUpdate) Where(ps ...predicate.App) *AppUpdate {
 	return _u
 }
 
-// SetSecret sets the "secret" field.
-func (_u *AppUpdate) SetSecret(v string) *AppUpdate {
-	_u.mutation.SetSecret(v)
+// SetSecretHash sets the "secret_hash" field.
+func (_u *AppUpdate) SetSecretHash(v string) *AppUpdate {
+	_u.mutation.SetSecretHash(v)
 	return _u
 }
 
-// SetNillableSecret sets the "secret" field if the given value is not nil.
-func (_u *AppUpdate) SetNillableSecret(v *string) *AppUpdate {
+// SetNillableSecretHash sets the "secret_hash" field if the given value is not nil.
+func (_u *AppUpdate) SetNillableSecretHash(v *string) *AppUpdate {
 	if v != nil {
-		_u.SetSecret(*v)
+		_u.SetSecretHash(*v)
 	}
 	return _u
 }
@@ -203,9 +203,9 @@ func (_u *AppUpdate) defaults() {
 
 // check runs all checks and user-defined validators on the builder.
 func (_u *AppUpdate) check() error {
-	if v, ok := _u.mutation.Secret(); ok {
-		if err := app.SecretValidator(v); err != nil {
-			return &ValidationError{Name: "secret", err: fmt.Errorf(`ent: validator failed for field "App.secret": %w`, err)}
+	if v, ok := _u.mutation.SecretHash(); ok {
+		if err := app.SecretHashValidator(v); err != nil {
+			return &ValidationError{Name: "secret_hash", err: fmt.Errorf(`ent: validator failed for field "App.secret_hash": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Domain(); ok {
@@ -231,8 +231,8 @@ func (_u *AppUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 			}
 		}
 	}
-	if value, ok := _u.mutation.Secret(); ok {
-		_spec.SetField(app.FieldSecret, field.TypeString, value)
+	if value, ok := _u.mutation.SecretHash(); ok {
+		_spec.SetField(app.FieldSecretHash, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.Domain(); ok {
 		_spec.SetField(app.FieldDomain, field.TypeString, value)
@@ -343,16 +343,16 @@ type AppUpdateOne struct {
 	mutation *AppMutation
 }
 
-// SetSecret sets the "secret" field.
-func (_u *AppUpdateOne) SetSecret(v string) *AppUpdateOne {
-	_u.mutation.SetSecret(v)
+// SetSecretHash sets the "secret_hash" field.
+func (_u *AppUpdateOne) SetSecretHash(v string) *AppUpdateOne {
+	_u.mutation.SetSecretHash(v)
 	return _u
 }
 
-// SetNillableSecret sets the "secret" field if the given value is not nil.
-func (_u *AppUpdateOne) SetNillableSecret(v *string) *AppUpdateOne {
+// SetNillableSecretHash sets the "secret_hash" field if the given value is not nil.
+func (_u *AppUpdateOne) SetNillableSecretHash(v *string) *AppUpdateOne {
 	if v != nil {
-		_u.SetSecret(*v)
+		_u.SetSecretHash(*v)
 	}
 	return _u
 }
@@ -528,9 +528,9 @@ func (_u *AppUpdateOne) defaults() {
 
 // check runs all checks and user-defined validators on the builder.
 func (_u *AppUpdateOne) check() error {
-	if v, ok := _u.mutation.Secret(); ok {
-		if err := app.SecretValidator(v); err != nil {
-			return &ValidationError{Name: "secret", err: fmt.Errorf(`ent: validator failed for field "App.secret": %w`, err)}
+	if v, ok := _u.mutation.SecretHash(); ok {
+		if err := app.SecretHashValidator(v); err != nil {
+			return &ValidationError{Name: "secret_hash", err: fmt.Errorf(`ent: validator failed for field "App.secret_hash": %w`, err)}
 		}
 	}
 	if v, ok := _u.mutation.Domain(); ok {
@@ -573,8 +573,8 @@ func (_u *AppUpdateOne) sqlSave(ctx context.Context) (_node *App, err error) {
 			}
 		}
 	}
-	if value, ok := _u.mutation.Secret(); ok {
-		_spec.SetField(app.FieldSecret, field.TypeString, value)
+	if value, ok := _u.mutation.SecretHash(); ok {
+		_spec.SetField(app.FieldSecretHash, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.Domain(); ok {
 		_spec.SetField(app.FieldDomain, field.TypeString, value)

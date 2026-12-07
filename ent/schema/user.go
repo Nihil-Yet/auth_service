@@ -27,7 +27,7 @@ func (User) Fields() []ent.Field {
 		field.String("email").
 			NotEmpty().Unique().
 			Annotations(entgql.OrderField("EMAIL")),
-		field.String("password").
+		field.String("password_hash").
 			Sensitive().
 			Annotations(entgql.Skip()).
 			NotEmpty(),

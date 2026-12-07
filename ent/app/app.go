@@ -15,8 +15,8 @@ const (
 	Label = "app"
 	// FieldID holds the string denoting the id field in the database.
 	FieldID = "id"
-	// FieldSecret holds the string denoting the secret field in the database.
-	FieldSecret = "secret"
+	// FieldSecretHash holds the string denoting the secret_hash field in the database.
+	FieldSecretHash = "secret_hash"
 	// FieldDomain holds the string denoting the domain field in the database.
 	FieldDomain = "domain"
 	// FieldData holds the string denoting the data field in the database.
@@ -54,7 +54,7 @@ const (
 // Columns holds all SQL columns for app fields.
 var Columns = []string{
 	FieldID,
-	FieldSecret,
+	FieldSecretHash,
 	FieldDomain,
 	FieldData,
 	FieldUserID,
@@ -74,8 +74,8 @@ func ValidColumn(column string) bool {
 }
 
 var (
-	// SecretValidator is a validator for the "secret" field. It is called by the builders before save.
-	SecretValidator func(string) error
+	// SecretHashValidator is a validator for the "secret_hash" field. It is called by the builders before save.
+	SecretHashValidator func(string) error
 	// DomainValidator is a validator for the "domain" field. It is called by the builders before save.
 	DomainValidator func(string) error
 	// DefaultCreatedAt holds the default value on creation for the "created_at" field.
@@ -96,9 +96,9 @@ func ByID(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldID, opts...).ToFunc()
 }
 
-// BySecret orders the results by the secret field.
-func BySecret(opts ...sql.OrderTermOption) OrderOption {
-	return sql.OrderByField(FieldSecret, opts...).ToFunc()
+// BySecretHash orders the results by the secret_hash field.
+func BySecretHash(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldSecretHash, opts...).ToFunc()
 }
 
 // ByDomain orders the results by the domain field.

@@ -18,10 +18,10 @@ import (
 func init() {
 	appFields := schema.App{}.Fields()
 	_ = appFields
-	// appDescSecret is the schema descriptor for secret field.
-	appDescSecret := appFields[1].Descriptor()
-	// app.SecretValidator is a validator for the "secret" field. It is called by the builders before save.
-	app.SecretValidator = appDescSecret.Validators[0].(func(string) error)
+	// appDescSecretHash is the schema descriptor for secret_hash field.
+	appDescSecretHash := appFields[1].Descriptor()
+	// app.SecretHashValidator is a validator for the "secret_hash" field. It is called by the builders before save.
+	app.SecretHashValidator = appDescSecretHash.Validators[0].(func(string) error)
 	// appDescDomain is the schema descriptor for domain field.
 	appDescDomain := appFields[2].Descriptor()
 	// app.DomainValidator is a validator for the "domain" field. It is called by the builders before save.
@@ -66,10 +66,10 @@ func init() {
 	userDescEmail := userFields[2].Descriptor()
 	// user.EmailValidator is a validator for the "email" field. It is called by the builders before save.
 	user.EmailValidator = userDescEmail.Validators[0].(func(string) error)
-	// userDescPassword is the schema descriptor for password field.
-	userDescPassword := userFields[3].Descriptor()
-	// user.PasswordValidator is a validator for the "password" field. It is called by the builders before save.
-	user.PasswordValidator = userDescPassword.Validators[0].(func(string) error)
+	// userDescPasswordHash is the schema descriptor for password_hash field.
+	userDescPasswordHash := userFields[3].Descriptor()
+	// user.PasswordHashValidator is a validator for the "password_hash" field. It is called by the builders before save.
+	user.PasswordHashValidator = userDescPasswordHash.Validators[0].(func(string) error)
 	// userDescCreatedAt is the schema descriptor for created_at field.
 	userDescCreatedAt := userFields[7].Descriptor()
 	// user.DefaultCreatedAt holds the default value on creation for the created_at field.

@@ -339,12 +339,12 @@ func (_q *AppQuery) WithTokens(opts ...func(*TokenQuery)) *AppQuery {
 // Example:
 //
 //	var v []struct {
-//		Secret string `json:"secret,omitempty"`
+//		SecretHash string `json:"secret_hash,omitempty"`
 //		Count int `json:"count,omitempty"`
 //	}
 //
 //	client.App.Query().
-//		GroupBy(app.FieldSecret).
+//		GroupBy(app.FieldSecretHash).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *AppQuery) GroupBy(field string, fields ...string) *AppGroupBy {
@@ -362,11 +362,11 @@ func (_q *AppQuery) GroupBy(field string, fields ...string) *AppGroupBy {
 // Example:
 //
 //	var v []struct {
-//		Secret string `json:"secret,omitempty"`
+//		SecretHash string `json:"secret_hash,omitempty"`
 //	}
 //
 //	client.App.Query().
-//		Select(app.FieldSecret).
+//		Select(app.FieldSecretHash).
 //		Scan(ctx, &v)
 func (_q *AppQuery) Select(fields ...string) *AppSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)

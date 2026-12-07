@@ -28,7 +28,7 @@ func (s *AppStore) Create(
 	a, err := s.client.App.Create().
 		SetUserID(in.UserID).
 		SetDomain(in.Domain).
-		SetSecret(in.SecretHash).
+		SetSecretHash(in.SecretHash).
 		SetData(in.Data).
 		Save(ctx)
 	if err != nil {
@@ -127,7 +127,7 @@ func (s *AppStore) RotateSecret(
 ) error {
 	err := s.client.App.UpdateOneID(id).
 		Where(app.ArchivedAtIsNil()).
-		SetSecret(newSecretHash).
+		SetSecretHash(newSecretHash).
 		Exec(ctx)
 	if err != nil {
 		if ent.IsNotFound(err) {

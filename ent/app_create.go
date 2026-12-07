@@ -23,9 +23,9 @@ type AppCreate struct {
 	hooks    []Hook
 }
 
-// SetSecret sets the "secret" field.
-func (_c *AppCreate) SetSecret(v string) *AppCreate {
-	_c.mutation.SetSecret(v)
+// SetSecretHash sets the "secret_hash" field.
+func (_c *AppCreate) SetSecretHash(v string) *AppCreate {
+	_c.mutation.SetSecretHash(v)
 	return _c
 }
 
@@ -174,12 +174,12 @@ func (_c *AppCreate) defaults() {
 
 // check runs all checks and user-defined validators on the builder.
 func (_c *AppCreate) check() error {
-	if _, ok := _c.mutation.Secret(); !ok {
-		return &ValidationError{Name: "secret", err: errors.New(`ent: missing required field "App.secret"`)}
+	if _, ok := _c.mutation.SecretHash(); !ok {
+		return &ValidationError{Name: "secret_hash", err: errors.New(`ent: missing required field "App.secret_hash"`)}
 	}
-	if v, ok := _c.mutation.Secret(); ok {
-		if err := app.SecretValidator(v); err != nil {
-			return &ValidationError{Name: "secret", err: fmt.Errorf(`ent: validator failed for field "App.secret": %w`, err)}
+	if v, ok := _c.mutation.SecretHash(); ok {
+		if err := app.SecretHashValidator(v); err != nil {
+			return &ValidationError{Name: "secret_hash", err: fmt.Errorf(`ent: validator failed for field "App.secret_hash": %w`, err)}
 		}
 	}
 	if _, ok := _c.mutation.Domain(); !ok {
@@ -240,9 +240,9 @@ func (_c *AppCreate) createSpec() (*App, *sqlgraph.CreateSpec) {
 		_node.ID = id
 		_spec.ID.Value = &id
 	}
-	if value, ok := _c.mutation.Secret(); ok {
-		_spec.SetField(app.FieldSecret, field.TypeString, value)
-		_node.Secret = value
+	if value, ok := _c.mutation.SecretHash(); ok {
+		_spec.SetField(app.FieldSecretHash, field.TypeString, value)
+		_node.SecretHash = value
 	}
 	if value, ok := _c.mutation.Domain(); ok {
 		_spec.SetField(app.FieldDomain, field.TypeString, value)
