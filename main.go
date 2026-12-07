@@ -7,7 +7,9 @@ import (
 
 	"github.com/Nihil-Yet/auth_service/internal/config"
 	"github.com/Nihil-Yet/auth_service/internal/db"
+	"github.com/Nihil-Yet/auth_service/internal/handlers"
 	"github.com/Nihil-Yet/auth_service/internal/logger"
+	"github.com/gofiber/fiber/v2"
 )
 
 func main() {
@@ -17,6 +19,11 @@ func main() {
 	}
 
 	log := logger.MustSetup(cfg.AppName, cfg.LogLevel)
+
+	// подключаем сервер
+	app := fiber.New(fiber.Config{
+		ErrorHandler: handlers.ErrorHandler(log),
+	})
 
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
@@ -33,4 +40,9 @@ func main() {
 	log.Info("database connected and migrated")
 
 	log.Info("Service Starting")
+
+	// запускаем сервер + ловим ошибку
+	if err := app.Listen(":" + cfg.HTTP_Port); err != nil {
+		log.WithError(err).Fatal("http server failed")
+	}
 }
