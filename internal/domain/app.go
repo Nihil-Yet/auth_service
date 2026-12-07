@@ -16,3 +16,10 @@ type App struct {
 	UpdatedAt  time.Time
 	ArchivedAt *time.Time
 }
+
+type CreateAppInput struct {
+	UserID     uuid.UUID
+	Domain     string
+	SecretHash string
+	Data       string
+}

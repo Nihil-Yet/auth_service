@@ -26,3 +26,15 @@ type User struct {
 	UpdatedAt    time.Time
 	ArchivedAt   *time.Time
 }
+
+type CreateUserInput struct {
+	Name         string
+	Email        string
+	PasswordHash string
+	Role         Role
+}
+
+type UpdateUserParams struct {
+	Name *string
+	Role *Role
+}

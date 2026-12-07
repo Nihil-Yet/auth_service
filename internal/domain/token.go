@@ -18,3 +18,12 @@ type Token struct {
 	UpdatedAt  time.Time
 	ArchivedAt *time.Time
 }
+
+type CreateTokenInput struct {
+	AppID     uuid.UUID
+	Code      *string
+	Access    *string
+	Refresh   *string
+	Data      string
+	ExpiredAt int64
+}
