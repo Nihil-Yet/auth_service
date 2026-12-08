@@ -7,44 +7,44 @@ package graph
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/Nihil-Yet/auth_service/ent"
+	"github.com/vektah/gqlparser/v2/gqlerror"
 )
 
 // ID is the resolver for the id field.
 func (r *appResolver) ID(ctx context.Context, obj *ent.App) (string, error) {
-	panic(fmt.Errorf("not implemented: ID - id"))
+	return obj.ID.String(), nil
 }
 
 // UserID is the resolver for the userID field.
 func (r *appResolver) UserID(ctx context.Context, obj *ent.App) (string, error) {
-	panic(fmt.Errorf("not implemented: UserID - userID"))
+	return obj.UserID.String(), nil
 }
 
 // Node is the resolver for the node field.
 func (r *queryResolver) Node(ctx context.Context, id string) (ent.Noder, error) {
-	panic(fmt.Errorf("not implemented: Node - node"))
+	return nil, &gqlerror.Error{Message: "Операция node недоступна", Extensions: map[string]any{"code": "UNSUPPORTED_OPERATION"}}
 }
 
 // Nodes is the resolver for the nodes field.
 func (r *queryResolver) Nodes(ctx context.Context, ids []string) ([]ent.Noder, error) {
-	panic(fmt.Errorf("not implemented: Nodes - nodes"))
+	return nil, &gqlerror.Error{Message: "Операция nodes недоступна", Extensions: map[string]any{"code": "UNSUPPORTED_OPERATION"}}
 }
 
 // ID is the resolver for the id field.
 func (r *tokenResolver) ID(ctx context.Context, obj *ent.Token) (string, error) {
-	panic(fmt.Errorf("not implemented: ID - id"))
+	return obj.ID.String(), nil
 }
 
 // AppID is the resolver for the appID field.
 func (r *tokenResolver) AppID(ctx context.Context, obj *ent.Token) (string, error) {
-	panic(fmt.Errorf("not implemented: AppID - appID"))
+	return obj.AppID.String(), nil
 }
 
 // ID is the resolver for the id field.
 func (r *userResolver) ID(ctx context.Context, obj *ent.User) (string, error) {
-	panic(fmt.Errorf("not implemented: ID - id"))
+	return obj.ID.String(), nil
 }
 
 // App returns AppResolver implementation.

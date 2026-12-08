@@ -5,9 +5,9 @@ import (
 	"crypto/rand"
 	"encoding/base64"
 	"encoding/json"
-	"errors"
 	"strings"
 
+	"github.com/Nihil-Yet/auth_service/internal/apperrors"
 	appdom "github.com/Nihil-Yet/auth_service/internal/domain"
 	"github.com/Nihil-Yet/auth_service/internal/security"
 	"github.com/google/uuid"
@@ -35,13 +35,13 @@ type RegisterAppResult struct {
 func (service *AppService) Register(ctx context.Context, in RegisterAppInput) (*RegisterAppResult, error) {
 	in.Domain = strings.TrimSpace(in.Domain)
 	if in.UserID == uuid.Nil || in.Domain == "" {
-		return nil, errors.New("user ID and domain are required")
+		return nil, apperrors.ErrInvalidInput
 	}
 	if in.Data == "" {
 		in.Data = "{}"
 	}
 	if !json.Valid([]byte(in.Data)) {
-		return nil, errors.New("app data must be valid JSON")
+		return nil, apperrors.ErrInvalidInput
 	}
 
 	secretBytes := make([]byte, 32)

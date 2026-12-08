@@ -25,12 +25,14 @@ func (s *UserStore) Create(
 	ctx context.Context,
 	in appdom.CreateUserInput,
 ) (*appdom.User, error) {
-	u, err := s.client.User.Create().
+	builder := s.client.User.Create().
 		SetName(in.Name).
 		SetEmail(in.Email).
-		SetPasswordHash(in.PasswordHash).
-		SetRole(user.Role(in.Role)).
-		Save(ctx)
+		SetPasswordHash(in.PasswordHash)
+	if in.Role != "" {
+		builder.SetRole(user.Role(in.Role))
+	}
+	u, err := builder.Save(ctx)
 	if err != nil {
 		if ent.IsConstraintError(err) {
 			return nil, apperrors.ErrEmailTaken
@@ -103,6 +105,9 @@ func (s *UserStore) Update(
 	if p.Name != nil {
 		upd.SetName(*p.Name)
 	}
+	if p.Email != nil {
+		upd.SetEmail(*p.Email)
+	}
 	if p.Role != nil {
 		upd.SetRole(user.Role(*p.Role))
 	}
@@ -110,6 +115,9 @@ func (s *UserStore) Update(
 	if err != nil {
 		if ent.IsNotFound(err) {
 			return nil, apperrors.ErrNotFound
+		}
+		if ent.IsConstraintError(err) {
+			return nil, apperrors.ErrEmailTaken
 		}
 		return nil, fmt.Errorf("update user: %w", err)
 	}

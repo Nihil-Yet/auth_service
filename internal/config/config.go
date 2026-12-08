@@ -41,6 +41,10 @@ func (s *Settings) Validate() error {
 	if err := validatePort("HTTP_PORT", s.HTTP_Port); err != nil {
 		return err
 	}
+	gcSeconds, err := strconv.Atoi(s.GcInterval)
+	if err != nil || gcSeconds <= 0 || int64(gcSeconds) > (1<<63-1)/int64(time.Second) {
+		return fmt.Errorf("config: GC_INTERVAL must be a positive number of seconds")
+	}
 	return nil
 }
 

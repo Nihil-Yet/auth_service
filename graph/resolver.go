@@ -1,6 +1,9 @@
 package graph
 
-import "github.com/Nihil-Yet/auth_service/internal/service"
+import (
+	"github.com/Nihil-Yet/auth_service/internal/service"
+	"github.com/sirupsen/logrus"
+)
 
 // This file will not be regenerated automatically.
 //
@@ -9,4 +12,6 @@ import "github.com/Nihil-Yet/auth_service/internal/service"
 
 type Resolver struct {
 	Users *service.UserService
+	Apps  *service.AppService
+	Log   *logrus.Entry
 }

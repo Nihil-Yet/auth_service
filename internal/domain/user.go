@@ -35,6 +35,7 @@ type CreateUserInput struct {
 }
 
 type UpdateUserParams struct {
-	Name *string
-	Role *Role
+	Name  *string
+	Email *string
+	Role  *Role
 }

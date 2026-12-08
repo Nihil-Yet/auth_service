@@ -7,35 +7,89 @@ package graph
 
 import (
 	"context"
-	"errors"
 
 	"github.com/Nihil-Yet/auth_service/graph/model"
-	"github.com/Nihil-Yet/auth_service/internal/apperrors"
 	"github.com/Nihil-Yet/auth_service/internal/service"
-	"github.com/vektah/gqlparser/v2/gqlerror"
 )
 
 // Register is the resolver for the register field.
 func (r *mutationResolver) Register(ctx context.Context, input model.RegisterInput) (*model.RegisteredUser, error) {
-	if r.Users == nil {
-		return nil, &gqlerror.Error{Message: "Внутренняя ошибка сервера", Extensions: map[string]any{"code": "INTERNAL_ERROR"}}
-	}
 	user, err := r.Users.Register(ctx, service.RegisterUserInput{
 		Name:     input.Name,
 		Email:    input.Email,
 		Password: input.Password,
 	})
 	if err != nil {
-		code, message := "INTERNAL_ERROR", "Внутренняя ошибка сервера"
-		switch {
-		case errors.Is(err, apperrors.ErrInvalidInput):
-			code, message = "INVALID_INPUT", "Укажите имя, email и пароль"
-		case errors.Is(err, apperrors.ErrEmailTaken):
-			code, message = "EMAIL_TAKEN", "Пользователь с таким email уже существует"
-		}
-		return nil, &gqlerror.Error{Message: message, Extensions: map[string]any{"code": code}}
+		return nil, r.gqlError(err)
 	}
 	return &model.RegisteredUser{ID: user.ID.String(), Name: user.Name, Email: user.Email}, nil
+}
+
+// RegisterApp is the resolver for the registerApp field.
+func (r *mutationResolver) RegisterApp(ctx context.Context, input model.RegisterAppInput) (*model.RegisteredApp, error) {
+	id, ok := service.UserID(ctx)
+	if !ok {
+		return nil, unauthorized()
+	}
+	data := ""
+	if input.Data != nil {
+		data = *input.Data
+	}
+	app, err := r.Apps.Register(ctx, service.RegisterAppInput{UserID: id, Domain: input.Domain, Data: data})
+	if err != nil {
+		return nil, r.gqlError(err)
+	}
+	return &model.RegisteredApp{ID: app.AppID.String(), Secret: app.Secret}, nil
+}
+
+// UpdateMe is the resolver for the updateMe field.
+func (r *mutationResolver) UpdateMe(ctx context.Context, input model.UpdateMeInput) (*model.CurrentUser, error) {
+	id, ok := service.UserID(ctx)
+	if !ok {
+		return nil, unauthorized()
+	}
+	user, err := r.Users.UpdateMe(ctx, id, service.UpdateMeInput{Name: input.Name, Email: input.Email})
+	if err != nil {
+		return nil, r.gqlError(err)
+	}
+	return currentUser(user), nil
+}
+
+// ChangePassword is the resolver for the changePassword field.
+func (r *mutationResolver) ChangePassword(ctx context.Context, oldPassword string, newPassword string) (bool, error) {
+	id, ok := service.UserID(ctx)
+	if !ok {
+		return false, unauthorized()
+	}
+	if err := r.Users.ChangePassword(ctx, id, oldPassword, newPassword); err != nil {
+		return false, r.gqlError(err)
+	}
+	return true, nil
+}
+
+// ArchiveMe is the resolver for the archiveMe field.
+func (r *mutationResolver) ArchiveMe(ctx context.Context) (bool, error) {
+	id, ok := service.UserID(ctx)
+	if !ok {
+		return false, unauthorized()
+	}
+	if err := r.Users.ArchiveMe(ctx, id); err != nil {
+		return false, r.gqlError(err)
+	}
+	return true, nil
+}
+
+// Me is the resolver for the me field.
+func (r *queryResolver) Me(ctx context.Context) (*model.CurrentUser, error) {
+	id, ok := service.UserID(ctx)
+	if !ok {
+		return nil, unauthorized()
+	}
+	user, err := r.Users.Me(ctx, id)
+	if err != nil {
+		return nil, r.gqlError(err)
+	}
+	return currentUser(user), nil
 }
 
 // Mutation returns MutationResolver implementation.
