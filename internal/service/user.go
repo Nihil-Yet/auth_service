@@ -2,7 +2,6 @@ package service
 
 import (
 	"context"
-	"errors"
 	"strings"
 
 	"github.com/Nihil-Yet/auth_service/internal/apperrors"
@@ -35,7 +34,7 @@ func (service *UserService) Register(ctx context.Context, in RegisterUserInput) 
 	in.Email = strings.TrimSpace(strings.ToLower(in.Email))
 
 	if in.Name == "" || in.Email == "" || in.Password == "" {
-		return nil, errors.New("name, email and password are required")
+		return nil, apperrors.ErrInvalidInput
 	}
 
 	exists, err := service.users.ExistsByEmail(ctx, in.Email)

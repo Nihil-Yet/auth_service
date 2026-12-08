@@ -5,12 +5,17 @@ import (
 	"log"
 	"time"
 
+	"github.com/99designs/gqlgen/graphql/handler"
+	"github.com/Nihil-Yet/auth_service/graph"
 	"github.com/Nihil-Yet/auth_service/internal/config"
 	"github.com/Nihil-Yet/auth_service/internal/db"
 	"github.com/Nihil-Yet/auth_service/internal/handlers"
 	"github.com/Nihil-Yet/auth_service/internal/logger"
 	"github.com/Nihil-Yet/auth_service/internal/security"
+	"github.com/Nihil-Yet/auth_service/internal/service"
+	"github.com/Nihil-Yet/auth_service/internal/store"
 	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v2/middleware/adaptor"
 )
 
 func main() {
@@ -44,10 +49,25 @@ func main() {
 	if err != nil {
 		log.WithError(err).Fatal("load private key failed")
 	}
-	lifetime, err := time.ParseDuration(cfg.LifeTimeToken)
+	publicKey, err := security.LoadPublicKey(cfg.PublicKeyPath)
 	if err != nil {
-		log.WithError(err).Fatal("invalid token lifetime")
+		log.WithError(err).Fatal("load public key failed")
 	}
+	if !privateKey.PublicKey.Equal(publicKey) {
+		log.Fatal("private and public keys do not match")
+	}
+
+	users := service.NewUserService(store.NewUserStore(dbClient))
+	graphqlServer := handler.NewDefaultServer(graph.NewExecutableSchema(graph.Config{
+		Resolvers: &graph.Resolver{Users: users},
+	}))
+	auth := handlers.AuthMiddleware(publicKey)
+	app.Post("/query", func(c *fiber.Ctx) error {
+		if handlers.IsRegistrationRequest(c.Body()) {
+			return c.Next()
+		}
+		return auth(c)
+	}, adaptor.HTTPHandler(graphqlServer))
 
 	log.Info("Service Starting")
 

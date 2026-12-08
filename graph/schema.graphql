@@ -1,0 +1,15 @@
+input RegisterInput {
+  name: String!
+  email: String!
+  password: String!
+}
+
+type RegisteredUser {
+  id: ID!
+  name: String!
+  email: String!
+}
+
+type Mutation {
+  register(input: RegisterInput!): RegisteredUser!
+}
