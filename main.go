@@ -43,7 +43,12 @@ func main() {
 	if err != nil {
 		log.WithError(err).Fatal("db connect failed")
 	}
-	defer dbClient.Close()
+	defer func() {
+		err := dbClient.Close()
+		if err != nil {
+			log.WithError(err).Error("failed to close database client")
+		}
+	}()
 
 	if err := db.Migrate(ctx, dbClient); err != nil {
 		log.WithError(err).Fatal("migrate failed")

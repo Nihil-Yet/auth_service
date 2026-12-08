@@ -20,7 +20,7 @@ func ErrorHandler(logger *logrus.Entry) fiber.ErrorHandler {
 		case errors.As(err, &fiberErr):
 			status = fiberErr.Code
 			if status < 500 {
-				code = "REQUEST ERROR"
+				code = "REQUEST_ERROR"
 				message = fiberErr.Message
 			}
 		// 404
