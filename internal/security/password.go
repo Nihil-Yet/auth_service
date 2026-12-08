@@ -49,7 +49,7 @@ func VerifyPassword(password, encodedHash string) (bool, error) {
 	}
 
 	var version int
-	if _, err := fmt.Scanf(parts[2], "v=%d", &version); err != nil {
+	if _, err := fmt.Sscanf(parts[2], "v=%d", &version); err != nil {
 		return false, err
 	}
 	if version != argon2.Version {
@@ -59,7 +59,7 @@ func VerifyPassword(password, encodedHash string) (bool, error) {
 	var m, t uint32
 	var p uint8
 
-	if _, err := fmt.Scanf(parts[3], "m=%d,t=%d,p=%d", &m, &t, &p); err != nil {
+	if _, err := fmt.Sscanf(parts[3], "m=%d,t=%d,p=%d", &m, &t, &p); err != nil {
 		return false, err
 	}
 
