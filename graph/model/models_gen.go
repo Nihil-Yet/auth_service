@@ -10,8 +10,10 @@ type CurrentUser struct {
 }
 
 type RegisterAppInput struct {
-	Domain string  `json:"domain"`
-	Data   *string `json:"data,omitempty"`
+	Email    string  `json:"email"`
+	Password string  `json:"password"`
+	Domain   string  `json:"domain"`
+	Data     *string `json:"data,omitempty"`
 }
 
 type RegisterInput struct {

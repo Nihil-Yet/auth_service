@@ -19,6 +19,7 @@ import (
 	"github.com/Nihil-Yet/auth_service/internal/store"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/adaptor"
+	"github.com/gofiber/fiber/v2/middleware/recover"
 )
 
 func main() {
@@ -33,6 +34,7 @@ func main() {
 	app := fiber.New(fiber.Config{
 		ErrorHandler: handlers.ErrorHandler(log),
 	})
+	app.Use(recover.New())
 
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()

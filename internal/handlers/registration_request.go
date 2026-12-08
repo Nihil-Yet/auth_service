@@ -31,5 +31,5 @@ func IsRegistrationRequest(body []byte) bool {
 	}
 
 	field, ok := op.SelectionSet[0].(*ast.Field)
-	return ok && field.Name == "register"
+	return ok && (field.Name == "register" || field.Name == "registerApp")
 }

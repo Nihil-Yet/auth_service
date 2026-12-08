@@ -2,7 +2,9 @@ package config
 
 import (
 	"fmt"
+	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/ilyakaznacheev/cleanenv"
@@ -19,14 +21,27 @@ type Settings struct {
 	PublicKeyPath  string `env:"PUBLIC_KEY_PATH" env-required:"true"`
 	LifeTimeToken  string `env:"LIFE_TIME_TOKEN" env-required:"true"`
 	GcInterval     string `env:"GC_INTERVAL" env-required:"true"`
-	ServiceToken   string `env:"SERVICE_TOKEN" env-required:"true"`
 }
 
 func Load() (*Settings, error) {
 	var cfg Settings
+	environment := os.Environ()
 
 	if err := cleanenv.ReadConfig(".env", &cfg); err != nil {
 		return nil, fmt.Errorf("load config: %w", err)
+	}
+	// cleanenv.ReadConfig сначала переносит значения из .env в окружение.
+	// Возвращаем переданные процессу значения, чтобы они имели приоритет.
+	for _, entry := range environment {
+		name, value, ok := strings.Cut(entry, "=")
+		if ok {
+			if err := os.Setenv(name, value); err != nil {
+				return nil, fmt.Errorf("restore environment variable %s: %w", name, err)
+			}
+		}
+	}
+	if err := cleanenv.ReadEnv(&cfg); err != nil {
+		return nil, fmt.Errorf("load environment: %w", err)
 	}
 	if err := cfg.Validate(); err != nil {
 		return nil, err

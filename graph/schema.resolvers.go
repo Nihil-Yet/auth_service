@@ -27,15 +27,17 @@ func (r *mutationResolver) Register(ctx context.Context, input model.RegisterInp
 
 // RegisterApp is the resolver for the registerApp field.
 func (r *mutationResolver) RegisterApp(ctx context.Context, input model.RegisterAppInput) (*model.RegisteredApp, error) {
-	id, ok := service.UserID(ctx)
-	if !ok {
-		return nil, unauthorized()
+	user, err := r.Users.Login(ctx, service.AuthUserInput{
+		Email: input.Email, Password: input.Password,
+	})
+	if err != nil {
+		return nil, r.gqlError(err)
 	}
 	data := ""
 	if input.Data != nil {
 		data = *input.Data
 	}
-	app, err := r.Apps.Register(ctx, service.RegisterAppInput{UserID: id, Domain: input.Domain, Data: data})
+	app, err := r.Apps.Register(ctx, service.RegisterAppInput{UserID: user.ID, Domain: input.Domain, Data: data})
 	if err != nil {
 		return nil, r.gqlError(err)
 	}

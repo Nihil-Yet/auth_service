@@ -18,6 +18,8 @@ type CurrentUser {
 }
 
 input RegisterAppInput {
+  email: String!
+  password: String!
   domain: String!
   data: String
 }
