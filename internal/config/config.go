@@ -21,6 +21,7 @@ type Settings struct {
 	PublicKeyPath  string `env:"PUBLIC_KEY_PATH" env-required:"true"`
 	LifeTimeToken  string `env:"LIFE_TIME_TOKEN" env-required:"true"`
 	GcInterval     string `env:"GC_INTERVAL" env-required:"true"`
+	ServiceToken   string `env:"SERVICE_TOKEN" env-required:"true"`
 }
 
 func Load() (*Settings, error) {
