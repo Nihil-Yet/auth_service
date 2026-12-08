@@ -9,6 +9,7 @@ import (
 	"github.com/Nihil-Yet/auth_service/internal/db"
 	"github.com/Nihil-Yet/auth_service/internal/handlers"
 	"github.com/Nihil-Yet/auth_service/internal/logger"
+	"github.com/Nihil-Yet/auth_service/internal/security"
 	"github.com/gofiber/fiber/v2"
 )
 
@@ -38,6 +39,15 @@ func main() {
 		log.WithError(err).Fatal("migrate failed")
 	}
 	log.Info("database connected and migrated")
+
+	privateKey, err := security.LoadPrivateKey(cfg.PrivateKeyPath)
+	if err != nil {
+		log.WithError(err).Fatal("load private key failed")
+	}
+	lifetime, err := time.ParseDuration(cfg.LifeTimeToken)
+	if err != nil {
+		log.WithError(err).Fatal("invalid token lifetime")
+	}
 
 	log.Info("Service Starting")
 

@@ -38,9 +38,6 @@ func (s *Settings) Validate() error {
 	if err := validateDuration("LIFE_TIME_TOKEN", s.LifeTimeToken); err != nil {
 		return err
 	}
-	if err := validateDuration("GC_INTERVAL", s.GcInterval); err != nil {
-		return err
-	}
 	if err := validatePort("HTTP_PORT", s.HTTP_Port); err != nil {
 		return err
 	}
