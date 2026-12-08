@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+key.pem
+key.pem.pub
+*.pem
+bin/
+dist/
+coverage.out
+coverage.html
+.idea/
+.vscode/

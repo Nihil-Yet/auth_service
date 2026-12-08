@@ -1,0 +1,47 @@
+input RegisterInput {
+  name: String!
+  email: String!
+  password: String!
+}
+
+type RegisteredUser {
+  id: ID!
+  name: String!
+  email: String!
+}
+
+type CurrentUser {
+  id: ID!
+  name: String!
+  email: String!
+  role: String!
+}
+
+input RegisterAppInput {
+  email: String!
+  password: String!
+  domain: String!
+  data: String
+}
+
+type RegisteredApp {
+  id: ID!
+  secret: String!
+}
+
+input UpdateMeInput {
+  name: String
+  email: String
+}
+
+extend type Query {
+  me: CurrentUser!
+}
+
+type Mutation {
+  register(input: RegisterInput!): RegisteredUser!
+  registerApp(input: RegisterAppInput!): RegisteredApp!
+  updateMe(input: UpdateMeInput!): CurrentUser!
+  changePassword(oldPassword: String!, newPassword: String!): Boolean!
+  archiveMe: Boolean!
+}

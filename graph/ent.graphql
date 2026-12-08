@@ -1,0 +1,187 @@
+directive @goField(forceResolver: Boolean, name: String, omittable: Boolean) on FIELD_DEFINITION | INPUT_FIELD_DEFINITION
+directive @goModel(model: String, models: [String!], forceGenerate: Boolean) on OBJECT | INPUT_OBJECT | SCALAR | ENUM | INTERFACE | UNION
+type App implements Node {
+  id: ID!
+  domain: String!
+  data: String!
+  userID: ID!
+  createdAt: Time!
+  updatedAt: Time!
+  archivedAt: Time
+  user: User!
+  tokens: [Token!]
+}
+"""
+Ordering options for App connections
+"""
+input AppOrder {
+  """
+  The ordering direction.
+  """
+  direction: OrderDirection! = ASC
+  """
+  The field by which to order Apps.
+  """
+  field: AppOrderField!
+}
+"""
+Properties by which App connections can be ordered.
+"""
+enum AppOrderField {
+  DOMAIN
+  CREATED_AT
+  UPDATED_AT
+  ARCHIVED_AT
+}
+"""
+Define a Relay Cursor type:
+https://relay.dev/graphql/connections.htm#sec-Cursor
+"""
+scalar Cursor
+"""
+An object with an ID.
+Follows the [Relay Global Object Identification Specification](https://relay.dev/graphql/objectidentification.htm)
+"""
+interface Node @goModel(model: "github.com/Nihil-Yet/auth_service/ent.Noder") {
+  """
+  The id of the object.
+  """
+  id: ID!
+}
+"""
+Possible directions in which to order a list of items when provided an `orderBy` argument.
+"""
+enum OrderDirection {
+  """
+  Specifies an ascending order for a given `orderBy` argument.
+  """
+  ASC
+  """
+  Specifies a descending order for a given `orderBy` argument.
+  """
+  DESC
+}
+"""
+Information about pagination in a connection.
+https://relay.dev/graphql/connections.htm#sec-undefined.PageInfo
+"""
+type PageInfo {
+  """
+  When paginating forwards, are there more items?
+  """
+  hasNextPage: Boolean!
+  """
+  When paginating backwards, are there more items?
+  """
+  hasPreviousPage: Boolean!
+  """
+  When paginating backwards, the cursor to continue.
+  """
+  startCursor: Cursor
+  """
+  When paginating forwards, the cursor to continue.
+  """
+  endCursor: Cursor
+}
+type Query {
+  """
+  Fetches an object given its ID.
+  """
+  node(
+    """
+    ID of the object.
+    """
+    id: ID!
+  ): Node
+  """
+  Lookup nodes by a list of IDs.
+  """
+  nodes(
+    """
+    The list of node IDs.
+    """
+    ids: [ID!]!
+  ): [Node]!
+}
+"""
+The builtin Time type
+"""
+scalar Time
+type Token implements Node {
+  id: ID!
+  appID: ID!
+  code: String
+  access: String
+  refresh: String
+  data: String!
+  expiredAt: Int!
+  createdAt: Time!
+  updatedAt: Time!
+  archivedAt: Time
+  app: App!
+}
+"""
+Ordering options for Token connections
+"""
+input TokenOrder {
+  """
+  The ordering direction.
+  """
+  direction: OrderDirection! = ASC
+  """
+  The field by which to order Tokens.
+  """
+  field: TokenOrderField!
+}
+"""
+Properties by which Token connections can be ordered.
+"""
+enum TokenOrderField {
+  CREATED_AT
+  UPDATED_AT
+  ARCHIVED_AT
+}
+type User implements Node {
+  id: ID!
+  name: String!
+  email: String!
+  role: UserRole!
+  teamID: Int
+  fileID: Int
+  createdAt: Time!
+  updatedAt: Time!
+  archivedAt: Time
+  apps: [App!]
+}
+"""
+Ordering options for User connections
+"""
+input UserOrder {
+  """
+  The ordering direction.
+  """
+  direction: OrderDirection! = ASC
+  """
+  The field by which to order Users.
+  """
+  field: UserOrderField!
+}
+"""
+Properties by which User connections can be ordered.
+"""
+enum UserOrderField {
+  NAME
+  EMAIL
+  ROLE
+  CREATED_AT
+  UPDATED_AT
+  ARCHIVED_AT
+}
+"""
+UserRole is enum for the field role
+"""
+enum UserRole @goModel(model: "github.com/Nihil-Yet/auth_service/ent/user.Role") {
+  ADMIN
+  BUYER
+  SUPPORT
+}

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/ilyakaznacheev/cleanenv"
@@ -25,9 +26,23 @@ type Settings struct {
 
 func Load() (*Settings, error) {
 	var cfg Settings
+	environment := os.Environ()
 
 	if err := cleanenv.ReadConfig(".env", &cfg); err != nil {
 		return nil, fmt.Errorf("load config: %w", err)
+	}
+	// cleanenv.ReadConfig сначала переносит значения из .env в окружение.
+	// Возвращаем переданные процессу значения, чтобы они имели приоритет.
+	for _, entry := range environment {
+		name, value, ok := strings.Cut(entry, "=")
+		if ok {
+			if err := os.Setenv(name, value); err != nil {
+				return nil, fmt.Errorf("restore environment variable %s: %w", name, err)
+			}
+		}
+	}
+	if err := cleanenv.ReadEnv(&cfg); err != nil {
+		return nil, fmt.Errorf("load environment: %w", err)
 	}
 	if err := cfg.Validate(); err != nil {
 		return nil, err
@@ -39,17 +54,12 @@ func (s *Settings) Validate() error {
 	if err := validateDuration("LIFE_TIME_TOKEN", s.LifeTimeToken); err != nil {
 		return err
 	}
-	if err := validateDuration("GC_INTERVAL", s.GcInterval); err != nil {
-		return err
-	}
 	if err := validatePort("HTTP_PORT", s.HTTP_Port); err != nil {
 		return err
 	}
-	if err := validatePrivateKeyFile(s.PrivateKeyPath); err != nil {
-		return err
-	}
-	if err := validatePublicKeyFile(s.PublicKeyPath); err != nil {
-		return err
+	gcSeconds, err := strconv.Atoi(s.GcInterval)
+	if err != nil || gcSeconds <= 0 || int64(gcSeconds) > (1<<63-1)/int64(time.Second) {
+		return fmt.Errorf("config: GC_INTERVAL must be a positive number of seconds")
 	}
 	return nil
 }
@@ -73,50 +83,5 @@ func validatePort(name, value string) error {
 	if port < 1 || port > 65535 {
 		return fmt.Errorf("config: %s=%d is out of range 1..65535", name, port)
 	}
-	return nil
-}
-
-func validatePrivateKeyFile(path string) error {
-	info, err := os.Stat(path)
-	if err != nil {
-		return fmt.Errorf("config: PRIVATE_KEY_PATH %q: %w", path, err)
-	}
-	if !info.Mode().IsRegular() {
-		return fmt.Errorf("config: PRIVATE_KEY_PATH %q is not a regular file", path)
-	}
-
-	perm := info.Mode().Perm()
-	if perm&0o077 != 0 {
-		return fmt.Errorf(
-			"config: PRIVATE_KEY_PATH %q has insecure permissions %#o: group/other must have no access (run `chmod 600 %s`)",
-			path, perm, path,
-		)
-	}
-	if perm&0o400 == 0 {
-		return fmt.Errorf("config: PRIVATE_KEY_PATH %q is not readable by owner (perms %#o)", path, perm)
-	}
-
-	f, err := os.Open(path)
-	if err != nil {
-		return fmt.Errorf("config: PRIVATE_KEY_PATH %q is not readable: %w", path, err)
-	}
-	_ = f.Close()
-	return nil
-}
-
-func validatePublicKeyFile(path string) error {
-	info, err := os.Stat(path)
-	if err != nil {
-		return fmt.Errorf("config: PUBLIC_KEY_PATH %q: %w", path, err)
-	}
-	if !info.Mode().IsRegular() {
-		return fmt.Errorf("config: PUBLIC_KEY_PATH %q is not a regular file", path)
-	}
-
-	f, err := os.Open(path)
-	if err != nil {
-		return fmt.Errorf("config: PUBLIC_KEY_PATH %q is not readable: %w", path, err)
-	}
-	_ = f.Close()
 	return nil
 }

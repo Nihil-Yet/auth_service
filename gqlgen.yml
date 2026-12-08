@@ -1,0 +1,25 @@
+# откуда брать схемы.
+schema:
+  - graph/ent.graphql
+  - graph/schema.graphql
+
+# Куда генерировать исполняемый код сервера
+exec:
+  filename: graph/generated.go
+  package: graph
+
+# Куда генерировать модели
+model:
+  filename: graph/model/models_gen.go
+  package: model
+
+# Куда генерировать резолверы
+resolver:
+  layout: follow-schema
+  dir: graph
+  package: graph
+
+# Автоматически подключаем сгенерированные Ent-типы,
+# чтобы gqlgen не создавал для них дубликаты
+autobind:
+  - "github.com/Nihil-Yet/auth_service/ent"
